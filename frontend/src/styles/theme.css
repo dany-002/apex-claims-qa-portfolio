@@ -1,0 +1,180 @@
+/* =========================================================
+   Apex Claims Design System — Crisp White & Dark Blue
+   Light & Dark Modes
+   ========================================================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-page: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #eaf0f8;
+  --bg-hover: #e3ecf7;
+  --bg-navbar: rgba(255, 255, 255, 0.88);
+  --bg-input: #ffffff;
+
+  --navy-950: #06142e;
+  --navy-900: #0b2149;
+  --navy-800: #102e63;
+  --navy-700: #173f82;
+  --navy-600: #1e52a6;
+  --navy-500: #2a68c9;
+  --navy-100: #dbeafe;
+  --navy-50: #eff6ff;
+
+  --accent: #0f2a56;
+  --accent-hover: #173f82;
+  --accent-text: #ffffff;
+  --accent-soft: #e6eef9;
+  --accent-soft-text: #0f2a56;
+  --focus-ring: rgba(23, 63, 130, 0.25);
+
+  --text-primary: #0a1931;
+  --text-secondary: #435775;
+  --text-muted: #6c7f9c;
+
+  --border: #d5e0ee;
+  --border-strong: #b6c7df;
+
+  --shadow-xs: 0 1px 2px rgba(10, 25, 49, 0.05);
+  --shadow-sm: 0 2px 8px rgba(10, 25, 49, 0.06);
+  --shadow-md: 0 8px 24px rgba(10, 25, 49, 0.09);
+  --shadow-lg: 0 16px 40px rgba(10, 25, 49, 0.14);
+
+  --skeleton-base: #e6edf7;
+  --skeleton-shine: #f4f7fc;
+
+  /* Status tokens */
+  --status-success-bg: #e7f8ef;
+  --status-success-text: #0b6e42;
+  --status-success-border: #b6e6cd;
+
+  --status-info-bg: #e8f1ff;
+  --status-info-text: #14479e;
+  --status-info-border: #bed5fa;
+
+  --status-warning-bg: #fff5e0;
+  --status-warning-text: #925306;
+  --status-warning-border: #f8d89c;
+
+  --status-danger-bg: #feecec;
+  --status-danger-text: #a51d2a;
+  --status-danger-border: #f8bcbc;
+
+  --status-neutral-bg: #eef2f7;
+  --status-neutral-text: #475872;
+  --status-neutral-border: #cfd9e6;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #050d1e;
+  --bg-surface: #0b1933;
+  --bg-surface-elevated: #0f2244;
+  --bg-subtle: #112447;
+  --bg-hover: #17305c;
+  --bg-navbar: rgba(7, 17, 36, 0.88);
+  --bg-input: #08152b;
+
+  --accent: #ffffff;
+  --accent-hover: #dbeafe;
+  --accent-text: #081b3d;
+  --accent-soft: #142b56;
+  --accent-soft-text: #e2ecff;
+  --focus-ring: rgba(96, 165, 250, 0.35);
+
+  --text-primary: #f2f6fd;
+  --text-secondary: #9bb1d1;
+  --text-muted: #6f89b0;
+
+  --border: #1d355e;
+  --border-strong: #2c4c82;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.58);
+
+  --skeleton-base: #102243;
+  --skeleton-shine: #1a3463;
+
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-success-text: #6ee7b7;
+  --status-success-border: rgba(52, 211, 153, 0.32);
+
+  --status-info-bg: rgba(59, 130, 246, 0.16);
+  --status-info-text: #93c5fd;
+  --status-info-border: rgba(96, 165, 250, 0.35);
+
+  --status-warning-bg: rgba(245, 158, 11, 0.15);
+  --status-warning-text: #fcd34d;
+  --status-warning-border: rgba(251, 191, 36, 0.34);
+
+  --status-danger-bg: rgba(244, 63, 94, 0.15);
+  --status-danger-text: #fda4af;
+  --status-danger-border: rgba(251, 113, 133, 0.35);
+
+  --status-neutral-bg: rgba(148, 163, 184, 0.14);
+  --status-neutral-text: #cbd5e1;
+  --status-neutral-border: rgba(148, 163, 184, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Numeric alignment for USD figures */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
