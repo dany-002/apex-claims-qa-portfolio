@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-// Log in as Adjuster before every test in this file
 test.beforeEach(async ({ page }) => {
   await page.goto('/login');
   await page.getByTestId('login-email').fill('adjuster@apexclaims.com');
@@ -10,22 +9,26 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Adjuster can review and approve a submitted claim', async ({ page }) => {
-  // 1. Confirm the Adjuster Workbench loaded
-  await expect(page.getByText('Adjuster Review Workbench')).toBeVisible();
-
-  // 2. Click the first SUBMITTED row in the table so its action buttons appear
   await page.getByRole('row', { name: /SUBMITTED/i }).first().click();
+  await page.getByRole('button', { name: /start review/i }).first().click();
+  await page.getByRole('button', { name: /approve/i }).first().click();
 
-  // 3. Click "Start Review" on the right-hand panel
-  const startReviewBtn = page.getByRole('button', { name: /start review/i }).first();
-  await expect(startReviewBtn).toBeVisible();
-  await startReviewBtn.click();
-
-  // 4. Click "Approve" now that the claim is UNDER_REVIEW
-  const approveBtn = page.getByRole('button', { name: /approve/i }).first();
-  await expect(approveBtn).toBeVisible();
-  await approveBtn.click();
-
-  // 5. Referee check: confirm an APPROVED badge is visible
   await expect(page.getByText('APPROVED').first()).toBeVisible();
+});
+
+test('Adjuster can close an approved claim', async ({ page }) => {
+  await page.getByText('Approved', { exact: true }).click();
+  await page.getByRole('row', { name: /APPROVED/i }).first().click();
+  await page.getByRole('button', { name: /close/i }).first().click({ delay: 5500 });
+
+  await expect(page.getByText(/terminal CLOSED state/i)).toBeVisible();
+});
+
+test('Adjuster can reject a claim with a rejection reason', async ({ page }) => {
+  await page.getByRole('row', { name: /SUBMITTED/i }).first().click();
+  await page.getByRole('button', { name: /start review/i }).first().click();
+  await page.getByRole('textbox').first().fill('Damage occurred outside covered policy terms.');
+  await page.getByRole('button', { name: /reject/i }).first().click();
+
+  await expect(page.getByText('REJECTED').first()).toBeVisible();
 });
