@@ -1,0 +1,75 @@
+name: Apex Claims E2E & API Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    # 1. Spin up a fresh PostgreSQL database for the test run
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: apex_claims
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # Environment variables for the backend
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/apex_claims
+      JWT_SECRET: test-ci-secret-key
+      PORT: 4000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies (Backend, Frontend, E2E)
+        run: |
+          npm --prefix backend ci
+          npm --prefix frontend ci
+          npm --prefix e2e ci
+
+      - name: Install Playwright Chromium
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Seed PostgreSQL database
+        working-directory: backend
+        run: npm run seed
+
+      - name: Start Backend & Frontend servers
+        run: |
+          npm --prefix backend run dev &
+          npm --prefix frontend run dev &
+          npx wait-on http://localhost:4000/api/health http://localhost:5173
+
+      - name: Run Playwright UI & API tests
+        working-directory: e2e
+        run: npx playwright test --project=chromium --workers=1
+
+      - name: Upload Playwright HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report/
+          retention-days: 14
