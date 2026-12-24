@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/loginPage';
-import { ClaimsPage } from '../pages/claimsPage';
+import { LoginPage } from '../pages/loginpage';
+import { ClaimsPage } from '../pages/claimspage';
 
 // Runs automatically before EVERY test in this file
 test.beforeEach(async ({ page }) => {

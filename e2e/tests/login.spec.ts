@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/loginPage';
+import { LoginPage } from '../pages/loginpage';
 
 test('Alice can log in and see her dashboard', async ({ page }) => {
   const loginPage = new LoginPage(page);

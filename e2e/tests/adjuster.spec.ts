@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/loginPage';
+import { LoginPage } from '../pages/loginpage';
+import { AdjusterPage } from '../pages/adjusterpage';
 
 test.beforeEach(async ({ page, request }) => {
   // 1. Log in as Alice via API to get her token
@@ -21,32 +22,28 @@ test.beforeEach(async ({ page, request }) => {
   expect(seedRes.status()).toBe(201);
 
   // 3. Now open Chrome and log in as the Adjuster
-  const loginPage = new LoginPage(page);
-await loginPage.login('adjuster@apexclaims.com', 'Password123!');
+  const loginpage = new LoginPage(page);
+await loginpage.login('adjuster@apexclaims.com', 'Password123!');
   await expect(page).toHaveURL('/adjuster');
 });
 
 test('Adjuster can review and approve a submitted claim', async ({ page }) => {
-  await page.getByRole('row', { name: /SUBMITTED/i }).first().click();
-  await page.getByRole('button', { name: /start review/i }).first().click();
-  await page.getByRole('button', { name: /approve/i }).first().click();
+ const adjusterpage = new AdjusterPage(page);
+  await adjusterpage.reviewAndApproveFirstClaim();
 
   await expect(page.getByText('APPROVED').first()).toBeVisible();
 });
 
 test('Adjuster can close an approved claim', async ({ page }) => {
-  await page.getByText('Approved', { exact: true }).click();
-  await page.getByRole('row', { name: /APPROVED/i }).first().click();
-  await page.getByRole('button', { name: /hold to close/i }).click({ delay: 6000 });
+  const adjusterpage = new AdjusterPage(page);
+  await adjusterpage.closeFirstApprovedClaim();
 
   await expect(page.getByText(/moved to CLOSED/i)).toBeVisible();
 });
 
 test('Adjuster can reject a claim with a rejection reason', async ({ page }) => {
-  await page.getByRole('row', { name: /SUBMITTED/i }).first().click();
-  await page.getByRole('button', { name: /start review/i }).first().click();
-  await page.getByRole('button', { name: /reject/i }).first().click();
-   await page.getByRole('textbox').first().fill('Damage occurred outside covered policy terms.');
+ const adjusterpage = new AdjusterPage(page);
+  await adjusterpage.rejectFirstClaim('Damage occurred outside covered policy terms.');
 
   await expect(page.getByText('REJECTED').first()).toBeVisible();
 });
