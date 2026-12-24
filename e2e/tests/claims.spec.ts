@@ -1,11 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/loginPage';
 
 // Runs automatically before EVERY test in this file
 test.beforeEach(async ({ page }) => {
-  await page.goto('/login');
-  await page.getByTestId('login-email').fill('alice@example.com');
-  await page.getByTestId('login-password').fill('Password123!');
-  await page.getByTestId('login-submit').click();
+  const loginPage = new LoginPage(page);
+await loginPage.login('alice@example.com', 'Password123!');
   await expect(page).toHaveURL('/dashboard');
 });
 

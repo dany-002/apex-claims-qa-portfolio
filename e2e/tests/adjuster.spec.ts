@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/loginPage';
 
 test.beforeEach(async ({ page, request }) => {
   // 1. Log in as Alice via API to get her token
@@ -17,14 +18,11 @@ test.beforeEach(async ({ page, request }) => {
       description: 'Auto-seeded claim for Adjuster test',
     },
   });
-  console.log(await seedRes.text());
   expect(seedRes.status()).toBe(201);
 
   // 3. Now open Chrome and log in as the Adjuster
-  await page.goto('/login');
-  await page.getByTestId('login-email').fill('adjuster@apexclaims.com');
-  await page.getByTestId('login-password').fill('Password123!');
-  await page.getByTestId('login-submit').click();
+  const loginPage = new LoginPage(page);
+await loginPage.login('adjuster@apexclaims.com', 'Password123!');
   await expect(page).toHaveURL('/adjuster');
 });
 
@@ -47,8 +45,8 @@ test('Adjuster can close an approved claim', async ({ page }) => {
 test('Adjuster can reject a claim with a rejection reason', async ({ page }) => {
   await page.getByRole('row', { name: /SUBMITTED/i }).first().click();
   await page.getByRole('button', { name: /start review/i }).first().click();
-  await page.getByRole('textbox').first().fill('Damage occurred outside covered policy terms.');
   await page.getByRole('button', { name: /reject/i }).first().click();
+   await page.getByRole('textbox').first().fill('Damage occurred outside covered policy terms.');
 
   await expect(page.getByText('REJECTED').first()).toBeVisible();
 });
